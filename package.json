@@ -1,0 +1,27 @@
+{
+  "name": "roster-reminder",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@11.11.0",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "pnpm --filter backend build",
+    "dev": "pnpm --filter backend start:dev",
+    "format": "pnpm --filter backend format",
+    "format:check": "pnpm --filter backend format:check",
+    "lint": "pnpm --filter backend lint",
+    "test": "pnpm --filter backend test",
+    "test:e2e": "pnpm --filter backend test:e2e",
+    "test:integration": "pnpm --filter backend test:integration",
+    "check": "pnpm format:check && pnpm lint && pnpm test && pnpm build",
+    "db:generate": "pnpm --filter backend prisma:generate",
+    "db:migrate": "pnpm --filter backend prisma:migrate:dev",
+    "db:deploy": "pnpm --filter backend prisma:migrate:deploy",
+    "db:studio": "pnpm --filter backend prisma:studio",
+    "services:up": "docker compose -f docker/compose.yml up -d",
+    "services:down": "docker compose -f docker/compose.yml down",
+    "services:logs": "docker compose -f docker/compose.yml logs -f"
+  }
+}

@@ -1,0 +1,10 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// F0 establishes the database connection and migration workflow.
+// Authentication models are introduced by the first F1 implementation slice.

@@ -2,11 +2,10 @@ import { Injectable } from '@nestjs/common';
 
 @Injectable()
 export class AuthService {
-    register() {
+  register() {
     return {
       message: 'User registered successfully',
       source: 'AuthService',
     };
   }
-
 }

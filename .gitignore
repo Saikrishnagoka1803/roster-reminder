@@ -1,8 +1,14 @@
 node_modules
+.pnpm-store
 .env
+.env.*
+!.env.example
+!**/.env.example
 dist
 build
 .expo
 .next
 coverage
 .DS_Store
+*.log
+apps/backend/src/generated/prisma

@@ -1,0 +1,81 @@
+name: Backend CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    services:
+      postgres:
+        image: postgres:17.5-alpine
+        env:
+          POSTGRES_DB: roster_reminder_test
+          POSTGRES_USER: roster_app
+          POSTGRES_PASSWORD: roster_test_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U roster_app -d roster_reminder_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      NODE_ENV: test
+      DATABASE_URL: postgresql://roster_app:roster_test_password@localhost:5432/roster_reminder_test?schema=public
+      LOG_LEVEL: silent
+      API_PREFIX: api/v1
+      CORS_ORIGINS: http://localhost:3001
+      BODY_LIMIT: 100kb
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11.11.0
+          run_install: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Validate Prisma schema
+        run: pnpm --filter backend prisma:validate
+
+      - name: Apply committed migrations
+        run: pnpm db:deploy
+
+      - name: Check formatting
+        run: pnpm format:check
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Run unit tests
+        run: pnpm test
+
+      - name: Run end-to-end tests
+        run: pnpm test:e2e
+
+      - name: Run database integration tests
+        run: pnpm test:integration
+
+      - name: Build
+        run: pnpm build

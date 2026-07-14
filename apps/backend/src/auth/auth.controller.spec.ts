@@ -1,20 +1,34 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { AuthController } from './auth.controller';
-import { AuthService } from './auth.service';
+import { AuthService, REGISTRATION_RESPONSE } from './auth.service';
 
 describe('AuthController', () => {
   let controller: AuthController;
+  let authService: { register: jest.Mock };
 
   beforeEach(async () => {
+    authService = {
+      register: jest.fn().mockResolvedValue(REGISTRATION_RESPONSE),
+    };
     const module: TestingModule = await Test.createTestingModule({
       controllers: [AuthController],
-      providers: [AuthService],
+      providers: [{ provide: AuthService, useValue: authService }],
     }).compile();
 
-    controller = module.get<AuthController>(AuthController);
+    controller = module.get(AuthController);
   });
 
-  it('should be defined', () => {
-    expect(controller).toBeDefined();
+  it('delegates registration to the application service', async () => {
+    const input = {
+      email: 'employee@example.com',
+      password: 'a sufficiently long password',
+      displayName: 'Test Employee',
+      defaultTimezone: 'Europe/Dublin',
+    };
+
+    await expect(controller.register(input)).resolves.toEqual(
+      REGISTRATION_RESPONSE,
+    );
+    expect(authService.register).toHaveBeenCalledWith(input);
   });
 });

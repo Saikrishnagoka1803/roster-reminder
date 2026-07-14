@@ -201,6 +201,9 @@ Goal: securely identify a user from web and mobile clients.
 
 Detailed design: see section 7.
 
+Implementation status: complete and verified locally; see
+`docs/f1-authentication-guide.md`.
+
 Dependencies: F0.
 
 ### F2 — User profile and time zone
@@ -551,6 +554,7 @@ auth_sessions
   user_agent            text nullable
   ip_address             network value nullable
   expires_at            timestamptz
+  absolute_expires_at   timestamptz
   last_used_at          timestamptz nullable
   revoked_at            timestamptz nullable
   revoke_reason         text nullable

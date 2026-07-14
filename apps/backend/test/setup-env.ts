@@ -4,3 +4,5 @@ process.env.DATABASE_URL ??=
 process.env.LOG_LEVEL = 'silent';
 process.env.API_PREFIX = 'api/v1';
 process.env.CORS_ORIGINS = 'http://localhost:3001';
+process.env.EMAIL_DRIVER = 'memory';
+process.env.JWT_ACCESS_SECRET = 'test-only-jwt-secret-at-least-32-characters';

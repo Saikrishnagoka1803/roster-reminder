@@ -726,3 +726,8 @@ The authentication design decisions required to begin implementation are resolve
 5. Access tokens last 15 minutes; refresh sessions use 30-day inactivity and 90-day
    absolute limits.
 6. Passwords contain 15 through 128 characters and are hashed with Argon2id.
+
+
+//////////
+
+Locked requirement: Each user configures two reusable profile-level timing presets: a default day shift and a default night shift. In the monthly calendar, the user may select at most one shift per date and create it using either preset or custom start/end times. Any saved shift can later be edited with custom times or reset to either profile preset; custom shifts do not require a day/night classification. Shift dates appear maroon, non-shift dates dark green, and the backend stores exact timezone-aware start and end timestamps for every shift.
